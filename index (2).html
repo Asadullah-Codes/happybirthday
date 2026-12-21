@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday Bhai Romaan</title>
+  <style>
+    :root {
+      --peach-glow: #ffd5c2;
+      --rose-deep: #b80d3d;
+      --rose-mid: #e61c5d;
+      --cream-bg: #f6e7dc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      background: #09090b;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: Georgia, "Times New Roman", serif;
+      touch-action: manipulation;
+    }
+
+    .stage {
+      position: relative;
+      width: min(100vw, 1280px);
+      height: min(100dvh, calc(100vw * 9 / 16));
+      aspect-ratio: 16 / 9;
+      background: var(--cream-bg);
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+      touch-action: none;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.9s ease;
+    }
+
+    .scene.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ================= SCENE 1: ARROW & HEART ================= */
+    .scene--arrow {
+      background:
+        radial-gradient(ellipse 60% 55% at 62% 30%, var(--peach-glow) 0%, transparent 70%),
+        linear-gradient(135deg, #f8ebe2 0%, #edd3c4 55%, #e5c2b2 100%);
+    }
+
+    .top-note {
+      position: absolute;
+      top: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-style: italic;
+      font-size: clamp(16px, 2vw, 28px);
+      color: #6b3b3b;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    .heart-target {
+      position: absolute;
+      top: 17%;
+      left: 56%;
+      width: clamp(140px, 19vw, 260px);
+      transform: translateX(-50%);
+      transform-origin: center center;
+      animation: heartBeat 2.6s ease-in-out infinite;
+      transition: transform 0.35s ease, opacity 0.45s ease;
+      filter: drop-shadow(0 18px 34px rgba(225, 45, 98, 0.38));
+      z-index: 3;
+    }
+
+    .heart-target svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      14% { transform: translateX(-50%) scale(1.07); }
+      28% { transform: translateX(-50%) scale(0.98); }
+      42% { transform: translateX(-50%) scale(1.04); }
+    }
+
+    .slingshot-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+      z-index: 4;
+    }
+
+    .slingshot-svg:active {
+      cursor: grabbing;
+    }
+
+    .pull-hint {
+      position: absolute;
+      bottom: 9%;
+      right: 14%;
+      font-size: clamp(11px, 1.15vw, 15px);
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #7c5252;
+      user-select: none;
+      z-index: 5;
+    }
+
+    /* ================= SCENE 2: HAPPY BIRTHDAY ================= */
+    .scene--birthday {
+      background: radial-gradient(circle at 50% 45%, #ff2b6a 0%, #c80b42 58%, #6d0321 100%);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #fff6f8;
+    }
+
+    .birthday-inner {
+      transform: translateY(6px);
+      padding: 0 20px;
+    }
+
+    .wish-kicker {
+      font-style: italic;
+      font-size: clamp(15px, 1.8vw, 24px);
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    .birthday-title {
+      font-size: clamp(46px, 7.6vw, 114px);
+      line-height: 0.98;
+      font-weight: 700;
+      text-shadow: 0 10px 34px rgba(0, 0, 0, 0.32);
+    }
+
+    .birthday-sub {
+      margin-top: 16px;
+      font-size: clamp(12px, 1.35vw, 18px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.88;
+    }
+
+    .from-to-badge {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      font-size: clamp(13px, 1.45vw, 19px);
+      letter-spacing: 0.06em;
+      backdrop-filter: blur(6px);
+    }
+
+    /* ================= SCENE 3: HEART BLOSSOM TREE ================= */
+    .scene--tree {
+      background:
+        radial-gradient(circle at 65% 36%, #fff1e6 0%, #f5d8c8 55%, #e6bfb0 100%);
+    }
+
+    .tree-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .tree-caption {
+      position: absolute;
+      left: 5%;
+      bottom: 10%;
+      max-width: 46%;
+      color: #6b2938;
+      z-index: 5;
+    }
+
+    .tree-caption .line-top {
+      font-style: italic;
+      font-size: clamp(14px, 1.6vw, 22px);
+      opacity: 0.85;
+    }
+
+    .tree-caption .line-main {
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      font-size: clamp(38px, 5.2vw, 76px);
+      line-height: 1.05;
+      color: #b41845;
+      margin: 4px 0;
+    }
+
+    .tree-caption .line-sub {
+      font-size: clamp(12px, 1.3vw, 17px);
+      letter-spacing: 0.06em;
+      opacity: 0.85;
+    }
+
+    .tree-signature {
+      margin-top: 12px;
+      font-size: clamp(13px, 1.35vw, 18px);
+      font-weight: 700;
+      color: #8f1438;
+      letter-spacing: 0.04em;
+    }
+
+    /* ================= CONTROLS ================= */
+    .controls {
+      position: absolute;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(20, 20, 24, 0.65);
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(20, 20, 24, 0.9);
+    }
+
+    /* ================= MOBILE PORTRAIT RESPONSIVE ================= */
+    @media (max-width: 768px) and (orientation: portrait) {
+      .stage {
+        width: 100vw;
+        height: 100dvh;
+        aspect-ratio: auto;
+        border-radius: 0;
+      }
+
+      .top-note {
+        top: 11%;
+        font-size: clamp(18px, 5vw, 24px);
+        white-space: normal;
+        width: 90%;
+        text-align: center;
+      }
+
+      .heart-target {
+        top: 22%;
+        left: 58%;
+        width: clamp(115px, 32vw, 165px);
+      }
+
+      .pull-hint {
+        bottom: 6%;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        white-space: nowrap;
+      }
+
+      .birthday-title {
+        font-size: clamp(50px, 14vw, 76px);
+      }
+
+      .from-to-badge {
+        font-size: 13px;
+        padding: 9px 16px;
+      }
+
+      .tree-svg {
+        transform: scale(1.18) translate(-8%, -2%);
+        transform-origin: center center;
+      }
+
+      .tree-caption {
+        left: 50%;
+        bottom: 5%;
+        transform: translateX(-50%);
+        max-width: 92%;
+        width: 92%;
+        text-align: center;
+        background: rgba(255, 241, 230, 0.78);
+        padding: 12px 14px;
+        border-radius: 16px;
+        backdrop-filter: blur(6px);
+      }
+
+      .tree-caption .line-main {
+        font-size: clamp(36px, 10vw, 52px);
+      }
+
+      .tree-signature {
+        margin-top: 8px;
+        font-size: 13px;
+      }
+    }
+
+    /* ================= SMALL LANDSCAPE PHONES ================= */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .stage {
+        width: 100vw;
+        height: 100dvh;
+        aspect-ratio: auto;
+      }
+
+      .tree-caption {
+        bottom: 5%;
+        max-width: 52%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop preload="auto">
+    <source src="ReelAudio-48093.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="stage" id="stage">
+    <div class="controls">
+      <button class="ctrl-btn" id="musicBtn" type="button">Play Song</button>
+      <button class="ctrl-btn" id="replayBtn" type="button">Replay</button>
+    </div>
+
+    <!-- Scene 1 -->
+    <section class="scene scene--arrow active" id="scene1">
+      <div class="top-note">a little something, for you</div>
+
+      <div class="heart-target" id="heartShape">
+        <svg viewBox="0 0 200 185" aria-label="Heart">
+          <defs>
+            <radialGradient id="heartGrad" cx="35%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#ffb3c8" />
+              <stop offset="48%" stop-color="#ff2e6e" />
+              <stop offset="100%" stop-color="#b80b3e" />
+            </radialGradient>
+          </defs>
+          <path
+            d="M100 172
+               C100 172 18 118 18 58
+               C18 28 41 10 66 10
+               C83 10 95 20 100 32
+               C105 20 117 10 134 10
+               C159 10 182 28 182 58
+               C182 118 100 172 100 172 Z"
+            fill="url(#heartGrad)"
+          />
+          <ellipse cx="64" cy="46" rx="18" ry="10" transform="rotate(-28 64 46)" fill="rgba(255,255,255,0.28)" />
+        </svg>
+      </div>
+
+      <svg class="slingshot-svg" id="slingshotSvg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet">
+        <line id="bandLeft" x1="255" y1="455" x2="210" y2="500" stroke="#7c4a3a" stroke-width="4" stroke-linecap="round" />
+        <line id="bandRight" x1="355" y1="468" x2="210" y2="500" stroke="#7c4a3a" stroke-width="4" stroke-linecap="round" />
+        <path d="M255 455 Q295 520 305 615 M355 468 Q322 530 305 615" fill="none" stroke="#3b2621" stroke-width="14" stroke-linecap="round" />
+        <g id="arrowGroup" transform="translate(210, 500) rotate(-32)">
+          <line x1="-55" y1="0" x2="55" y2="0" stroke="#2d1e1b" stroke-width="5" stroke-linecap="round" />
+          <polygon points="64,0 44,-9 48,0 44,9" fill="#b80d3d" />
+          <polygon points="-55,0 -72,-10 -64,0 -72,10" fill="#8b2635" />
+        </g>
+      </svg>
+
+      <div class="pull-hint">PULL &amp; RELEASE</div>
+    </section>
+
+    <!-- Scene 2 -->
+    <section class="scene scene--birthday" id="scene2">
+      <div class="birthday-inner">
+        <div class="wish-kicker">make a wish...</div>
+        <h1 class="birthday-title">Happy<br />Birthday</h1>
+        <div class="birthday-sub">a moment worth celebrating</div>
+        <div class="from-to-badge">From Abdullah Talib &nbsp;•&nbsp; To Bhai Romaan</div>
+      </div>
+    </section>
+
+    <!-- Scene 3 -->
+    <section class="scene scene--tree" id="scene3">
+      <svg class="tree-svg" id="treeSvg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+        <g id="branches" stroke="#4a2c24" stroke-linecap="round" fill="none">
+          <path id="trunk" d="M845 670 Q842 545 832 435" stroke-width="26" />
+          <path class="branch" d="M835 470 Q755 395 695 320" stroke-width="14" />
+          <path class="branch" d="M833 450 Q805 330 780 230" stroke-width="12" />
+          <path class="branch" d="M835 455 Q895 340 945 245" stroke-width="13" />
+          <path class="branch" d="M837 485 Q930 410 1015 355" stroke-width="11" />
+          <path class="branch" d="M750 375 Q710 385 670 370" stroke-width="7" />
+          <path class="branch" d="M895 355 Q955 325 995 315" stroke-width="7" />
+        </g>
+        <g id="blossoms"></g>
+      </svg>
+
+      <div class="tree-caption">
+        <div class="line-top">...and make it count</div>
+        <div class="line-main">Happy Birthday</div>
+        <div class="line-sub">here's to a year that blooms</div>
+        <div class="tree-signature">From Abdullah Talib to Bhai Romaan</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const scene1 = document.getElementById("scene1");
+    const scene2 = document.getElementById("scene2");
+    const scene3 = document.getElementById("scene3");
+    const svg = document.getElementById("slingshotSvg");
+    const arrowGroup = document.getElementById("arrowGroup");
+    const bandLeft = document.getElementById("bandLeft");
+    const bandRight = document.getElementById("bandRight");
+    const heartShape = document.getElementById("heartShape");
+    const blossomsGroup = document.getElementById("blossoms");
+    const replayBtn = document.getElementById("replayBtn");
+    const musicBtn = document.getElementById("musicBtn");
+    const bgMusic = document.getElementById("bgMusic");
+
+    const anchor = { x: 255, y: 455 };
+    let dragging = false;
+    let launched = false;
+    let timers = [];
+
+    function startMusic() {
+      bgMusic.play()
+        .then(() => {
+          musicBtn.textContent = "Pause Song";
+        })
+        .catch(() => {});
+    }
+
+    bgMusic.addEventListener("play", () => {
+      musicBtn.textContent = "Pause Song";
+    });
+    bgMusic.addEventListener("pause", () => {
+      musicBtn.textContent = "Play Song";
+    });
+
+    musicBtn.addEventListener("click", () => {
+      if (bgMusic.paused) {
+        startMusic();
+      } else {
+        bgMusic.pause();
+      }
+    });
+
+    function clearTimers() {
+      timers.forEach(clearTimeout);
+      timers = [];
+    }
+
+    function showScene(target) {
+      [scene1, scene2, scene3].forEach((s) => s.classList.toggle("active", s === target));
+    }
+
+    function setArrow(x, y, angleDeg) {
+      arrowGroup.setAttribute("transform", `translate(${x}, ${y}) rotate(${angleDeg})`);
+      bandLeft.setAttribute("x2", x);
+      bandLeft.setAttribute("y2", y);
+      bandRight.setAttribute("x2", x);
+      bandRight.setAttribute("y2", y);
+    }
+
+    function svgPoint(evt) {
+      const ctm = svg.getScreenCTM();
+      if (!ctm) return { x: anchor.x, y: anchor.y };
+      const pt = svg.createSVGPoint();
+      pt.x = evt.clientX;
+      pt.y = evt.clientY;
+      return pt.matrixTransform(ctm.inverse());
+    }
+
+    svg.addEventListener("pointerdown", (e) => {
+      if (launched) return;
+      dragging = true;
+      svg.setPointerCapture(e.pointerId);
+      startMusic();
+    });
+
+    svg.addEventListener("pointermove", (e) => {
+      if (!dragging || launched) return;
+      const p = svgPoint(e);
+      const dx = Math.max(-130, Math.min(20, p.x - anchor.x));
+      const dy = Math.max(-60, Math.min(110, p.y - anchor.y));
+      const x = anchor.x + dx;
+      const y = anchor.y + dy;
+      const angle = (Math.atan2(245 - y, 715 - x) * 180) / Math.PI;
+      setArrow(x, y, angle);
+    });
+
+    function launchArrow() {
+      if (launched) return;
+      launched = true;
+      dragging = false;
+
+      const start = performance.now();
+      const duration = 560;
+      const fromX = parseFloat(bandLeft.getAttribute("x2"));
+      const fromY = parseFloat(bandLeft.getAttribute("y2"));
+      const toX = 715;
+      const toY = 245;
+
+      bandLeft.setAttribute("x2", anchor.x);
+      bandLeft.setAttribute("y2", anchor.y);
+      bandRight.setAttribute("x2", 355);
+      bandRight.setAttribute("y2", 468);
+
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        const x = fromX + (toX - fromX) * ease;
+        const y = fromY + (toY - fromY) * ease - Math.sin(t * Math.PI) * 55;
+        const angle = (Math.atan2(toY - fromY, toX - fromX) * 180) / Math.PI;
+        setArrow(x, y, angle);
+
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          heartShape.style.animation = "none";
+          heartShape.style.transform = "translateX(-50%) scale(1.35)";
+          heartShape.style.opacity = "0";
+
+          timers.push(setTimeout(() => showScene(scene2), 380));
+          timers.push(setTimeout(() => {
+            showScene(scene3);
+            growBlossoms();
+          }, 3600));
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    svg.addEventListener("pointerup", launchArrow);
+    svg.addEventListener("pointercancel", launchArrow);
+
+    function growBlossoms() {
+      blossomsGroup.innerHTML = "";
+      const palette = ["#ff5c8a", "#ff8fab", "#ffb3c6", "#ffd6a5", "#ff758f", "#ffe5ec"];
+      const cx = 840;
+      const cy = 285;
+
+      for (let i = 0; i < 165; i++) {
+        const t = Math.random() * Math.PI * 2;
+        const r = Math.sqrt(Math.random());
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+
+        const x = cx + hx * 13.5 * r;
+        const y = cy + hy * 12.2 * r;
+        const radius = 5 + Math.random() * 9;
+        const color = palette[Math.floor(Math.random() * palette.length)];
+
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", x.toFixed(1));
+        circle.setAttribute("cy", y.toFixed(1));
+        circle.setAttribute("r", "0");
+        circle.setAttribute("fill", color);
+        circle.setAttribute("opacity", "0.92");
+        blossomsGroup.appendChild(circle);
+
+        const delay = 250 + Math.random() * 1400;
+        timers.push(setTimeout(() => {
+          circle.style.transition = "r 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+          circle.setAttribute("r", radius.toFixed(1));
+        }, delay));
+      }
+    }
+
+    function resetAll() {
+      clearTimers();
+      launched = false;
+      dragging = false;
+      heartShape.style.transition = "none";
+      heartShape.style.transform = "translateX(-50%) scale(1)";
+      heartShape.style.opacity = "1";
+      heartShape.style.animation = "heartBeat 2.6s ease-in-out infinite";
+      requestAnimationFrame(() => {
+        heartShape.style.transition = "transform 0.35s ease, opacity 0.45s ease";
+      });
+      setArrow(210, 500, -32);
+      blossomsGroup.innerHTML = "";
+      showScene(scene1);
+      bgMusic.currentTime = 0;
+    }
+
+    replayBtn.addEventListener("click", resetAll);
+    setArrow(210, 500, -32);
+  </script>
+</body>
+</html>
